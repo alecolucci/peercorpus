@@ -1,58 +1,212 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PeerCorpus — Plataforma Colaborativa de Revisão Sistemática da Literatura
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[Português (BR)](#português-br) | [English](#english)
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Português (BR)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 📖 Resumo
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O **PeerCorpus** é uma aplicação web desenvolvida em **Laravel** e **Vue.js (Inertia.js)** projetada para apoiar pesquisadores e equipes acadêmicas na condução de **Revisões Sistemáticas da Literatura (RSL)** e revisões de escopo, com foco especial nas Ciências Sociais e Humanidades.
 
-## Learning Laravel
+O sistema foi arquitetado para oferecer uma experiência fluida, ergonômica e colaborativa, mantendo alta performance e compatibilidade até mesmo em ambientes de hospedagem compartilhada.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### ✨ Funcionalidades Principais
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+* **Gestão de Projetos:** Criação, edição, visualização e exclusão de revisões sistemáticas com métricas de progresso em tempo real.
+* **Importação em Lotes (.RIS) e Deduplicação:** Leitura e importação de referências bibliográficas no formato `.ris` orientadas em lotes para evitar sobrecarga de memória, com detecção automática de duplicatas via DOI e título.
+* **Controle de Equipe e Permissões:**
+  * **Proprietário (Owner):** Controle total do projeto, gestão de membros e exclusão da revisão.
+  * **Administrador (Admin):** Gestão de membros, edição do projeto e resolução de conflitos de triagem.
+  * **Colaborador (Collaborator):** Foco operacional na importação, triagem cega e codificação qualitativa.
+* **Sistema de Convites por E-mail:** Envio de notificações transacionais via SMTP. Usuários já cadastrados são vinculados imediatamente; novos usuários recebem convite para registro com vínculo automático ao projeto após o cadastro.
+* **Triagem Cega (Blind Screening) e Resolução de Conflitos:**
+  * Interface ergonômica ("modo esteira") com atalhos de teclado (`←` Rejeitar / `→` Aceitar) para leitura rápida de títulos e resumos.
+  * Avaliação independente por pesquisador (os votos dos colegas permanecem ocultos até que o usuário vote).
+  * Detecção automática de divergências entre avaliadores e painel exclusivo para veredito final (desempate) por administradores.
+* **Codificação Qualitativa (Codebook):** Interface em "Modo Foco" (um artigo por vez) para criação dinâmica de códigos temáticos personalizados (tags com cores) e associação rápida aos artigos aprovados.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 🛠️ Stack Tecnológica
 
+* **Backend:** PHP 8.2+, Laravel 11
+* **Frontend:** Vue 3 (Composition API), Inertia.js, Tailwind CSS
+* **Autenticação:** Laravel Breeze
+* **Banco de Dados:** MySQL / MariaDB (compatível com PostgreSQL e SQLite)
+
+---
+
+### 🚀 Passos para Instalação
+
+#### 1. Pré-requisitos
+Certifique-se de ter instalados em seu ambiente:
+* PHP >= 8.2 (com extensões `pdo_mysql`, `mbstring`, `xml`, `ctype`, `json`, `bcmath`)
+* Composer
+* Node.js (>= 18.x) e NPM
+* MySQL ou MariaDB
+
+#### 2. Clonar o Repositório e Instalar Dependências
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/seu-usuario/peercorpus.git
+cd peercorpus
 
-php artisan boost:install
+# Instalar dependências do PHP
+composer install
+
+# Instalar dependências do Frontend
+npm install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+#### 3. Configurar o Ambiente
+Copie o arquivo de exemplo `.env` e gere a chave da aplicação:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Contributing
+Abra o arquivo `.env` e configure os dados do banco de dados e do servidor SMTP para envio de convites:
+```env
+APP_NAME="PeerCorpus"
+APP_URL=http://localhost:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=peercorpus
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
 
-## Code of Conduct
+MAIL_MAILER=smtp
+MAIL_HOST=seu_host_smtp
+MAIL_PORT=465
+MAIL_USERNAME="convites@seudominio.com"
+MAIL_PASSWORD="sua_senha_smtp"
+MAIL_ENCRYPTION=ssl
+MAIL_FROM_ADDRESS="convites@seudominio.com"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+*(Para desenvolvimento local sem disparo real de e-mails, utilize `MAIL_MAILER=log`).*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+#### 4. Executar as Migrations e Compilar Assets
+```bash
+# Criar as tabelas no banco de dados
+php artisan migrate
 
-## Security Vulnerabilities
+# Compilar os arquivos do Vue/Tailwind para produção
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### 5. Iniciar o Servidor Local
+```bash
+php artisan serve
+```
+Acesse `http://localhost:8000` no navegador, crie sua conta e inicie sua primeira revisão sistemática.
 
-## License
+---
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## English
+
+### 📖 Overview
+
+**PeerCorpus** is a web application built with **Laravel** and **Vue.js (Inertia.js)** designed to support researchers and academic teams in conducting **Systematic Literature Reviews (SLR)** and scoping reviews, with a special focus on the Social Sciences and Humanities.
+
+The platform is engineered to provide a fast, ergonomic, and collaborative workflow while maintaining lightweight performance suitable even for shared hosting environments.
+
+---
+
+### ✨ Key Features
+
+* **Project Management:** Create, edit, view, and delete systematic review projects with real-time progress metrics.
+* **Batch .RIS Import & Deduplication:** Client-driven batch processing for `.ris` bibliographic files to prevent memory timeouts, featuring automatic duplicate detection via DOI and Title.
+* **Team Management & Role-Based Access Control (RBAC):**
+  * **Owner:** Full project control, member management, and project deletion.
+  * **Admin:** Member management, project editing, and screening conflict resolution.
+  * **Collaborator:** Operational focus on reference importing, blind screening, and qualitative coding.
+* **Automated Email Invitation System:** Transactional SMTP email notifications. Existing users are added immediately; unregistered users receive an invitation link that automatically links them to the project upon registration.
+* **Blind Screening & Conflict Resolution:**
+  * Ergonomic queue interface with keyboard shortcuts (`←` Exclude / `→` Include) for rapid title and abstract screening.
+  * Independent reviewer queues (peer votes remain hidden until the current user casts their vote).
+  * Automatic conflict detection when reviewers disagree, with a dedicated resolution panel for Admins/Owners to cast the tie-breaking verdict.
+* **Qualitative Coding (Codebook):** Distraction-free "Focus Mode" (one article at a time) to dynamically create color-coded thematic tags and toggle them onto included studies.
+
+---
+
+### 🛠️ Tech Stack
+
+* **Backend:** PHP 8.2+, Laravel 11
+* **Frontend:** Vue 3 (Composition API), Inertia.js, Tailwind CSS
+* **Authentication:** Laravel Breeze
+* **Database:** MySQL / MariaDB (compatible with PostgreSQL and SQLite)
+
+---
+
+### 🚀 Installation Steps
+
+#### 1. Prerequisites
+Ensure your environment meets the following requirements:
+* PHP >= 8.2 (with `pdo_mysql`, `mbstring`, `xml`, `ctype`, `json`, `bcmath` extensions)
+* Composer
+* Node.js (>= 18.x) & NPM
+* MySQL or MariaDB
+
+#### 2. Clone Repository & Install Dependencies
+```bash
+git clone https://github.com/your-username/peercorpus.git
+cd peercorpus
+
+# Install PHP dependencies
+composer install
+
+# Install Frontend dependencies
+npm install
+```
+
+#### 3. Environment Configuration
+Copy the example `.env` file and generate the application key:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Edit the `.env` file with your database and SMTP credentials:
+```env
+APP_NAME="PeerCorpus"
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=peercorpus
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
+
+MAIL_MAILER=smtp
+MAIL_HOST=your_smtp_host
+MAIL_PORT=465
+MAIL_USERNAME="invites@yourdomain.com"
+MAIL_PASSWORD="your_smtp_password"
+MAIL_ENCRYPTION=ssl
+MAIL_FROM_ADDRESS="invites@yourdomain.com"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+*(For local testing without sending real emails, set `MAIL_MAILER=log`).*
+
+#### 4. Run Database Migrations & Build Assets
+```bash
+# Run database migrations
+php artisan migrate
+
+# Build Vue/Tailwind assets for production
+npm run build
+```
+
+#### 5. Start the Development Server
+```bash
+php artisan serve
+```
+Visit `http://localhost:8000` in your browser, register an account, and create your first systematic review.
