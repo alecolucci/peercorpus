@@ -1,4 +1,5 @@
 <script setup>
+import PasswordStrengthMeter from '@/Components/PasswordStrengthMeter.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
@@ -67,6 +68,8 @@ const submit = () => {
                     required
                     autocomplete="new-password"
                 />
+
+                <PasswordStrengthMeter :password="form.password" />
 
                 <InputError class="mt-2" :message="form.errors.password" />
             </div>

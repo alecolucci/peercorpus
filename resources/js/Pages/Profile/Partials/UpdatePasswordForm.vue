@@ -1,4 +1,5 @@
 <script setup>
+import PasswordStrengthMeter from '@/Components/PasswordStrengthMeter.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
@@ -76,6 +77,8 @@ const updatePassword = () => {
                     class="mt-1 block w-full"
                     autocomplete="new-password"
                 />
+
+                <PasswordStrengthMeter :password="form.password" />
 
                 <InputError :message="form.errors.password" class="mt-2" />
             </div>
