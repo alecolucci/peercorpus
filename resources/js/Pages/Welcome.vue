@@ -24,9 +24,6 @@ const { t } = useTranslation();
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <!-- Identidade PeerCorpus -->
                 <Link href="/" class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
-                        PC
-                    </div>
                     <span class="font-bold text-lg tracking-tight text-gray-900">
                         Peer<span class="text-indigo-600">Corpus</span>
                     </span>

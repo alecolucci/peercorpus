@@ -13,19 +13,25 @@ class SetLocale
 
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = config('app.locale', 'pt_BR');
+        $locale = 'pt_BR';
 
-        // 1. Preferência persistida do usuário autenticado
-        if ($request->user() && !empty($request->user()->locale)) {
-            $locale = $request->user()->locale;
+        // 1. Cookie persistente (sobrevive ao logout e à limpeza de sessão)
+        $cookieLocale = $request->cookie('locale');
+        if (!empty($cookieLocale)) {
+            $locale = $cookieLocale;
         }
 
-        // 2. Escolha ativa na sessão (sobrescreve ao alternar no seletor)
+        // 2. Sessão ativa
         if ($request->hasSession() && $request->session()->has('locale')) {
             $locale = $request->session()->get('locale');
         }
 
-        // Garante fallback seguro caso receba um valor inválido
+        // 3. Usuário autenticado (se tiver locale definido)
+        if ($request->user() && !empty($request->user()->locale)) {
+            $locale = $request->user()->locale;
+        }
+
+        // Fallback seguro
         if (!in_array($locale, self::SUPPORTED, true)) {
             $locale = 'pt_BR';
         }

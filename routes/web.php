@@ -29,6 +29,14 @@ Route::get('/', function () {
     ]);
 });
 
+/*|--------------------------------------------------------------------------
+| Rota de Alteração de Idioma
+|--------------------------------------------------------------------------
+| Esta rota permite que o usuário altere o idioma da interface do PeerCorpus.
+| O idioma selecionado é armazenado na sessão e, se o usuário estiver logado,
+| também é salvo no banco de dados para persistência entre sessões.
+*/
+
 Route::post('/locale', function (Request $request) {
     $validated = $request->validate([
         'locale' => ['required', 'string', 'in:' . implode(',', SetLocale::SUPPORTED)],
@@ -41,7 +49,8 @@ Route::post('/locale', function (Request $request) {
         $request->user()->update(['locale' => $locale]);
     }
 
-    return back();
+    // Persiste por 1 ano (525600 minutos) para sobreviver ao logout / nova sessão
+    return back()->withCookie(cookie('locale', $locale, 60 * 24 * 365));
 })->name('locale.update');
 
 /*
