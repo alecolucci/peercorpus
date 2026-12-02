@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projetos",
+    "profile": "Perfil",
+    "logout": "Sair"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt_BR": "PT-BR",
+    "en": "EN"
+  },
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "loading": "Carregando..."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "profile": "Profile",
+    "logout": "Log Out"
+  },
+  "language": {
+    "label": "Language",
+    "pt_BR": "PT-BR",
+    "en": "EN"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "loading": "Loading..."
+  }
+}

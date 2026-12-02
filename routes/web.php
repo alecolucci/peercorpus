@@ -11,6 +11,8 @@ use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Middleware\SetLocale;
+use Illuminate\Support\Facades\Session;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +28,21 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+
+Route::post('/locale', function (Request $request) {
+    $validated = $request->validate([
+        'locale' => ['required', 'string', 'in:' . implode(',', SetLocale::SUPPORTED)],
+    ]);
+
+    $locale = $validated['locale'];
+    $request->session()->put('locale', $locale);
+
+    if ($request->user()) {
+        $request->user()->update(['locale' => $locale]);
+    }
+
+    return back();
+})->name('locale.update');
 
 /*
 |--------------------------------------------------------------------------

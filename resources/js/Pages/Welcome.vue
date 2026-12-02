@@ -78,6 +78,8 @@ function handleImageError() {
                             >
                                 Register
                             </Link>
+
+                            <LanguageSwitcher/>
                         </template>
                     </nav>
                 </header>
