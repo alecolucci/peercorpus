@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "PeerCorpus — Revisão Sistemática de Literatura Colaborativa"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "login": "Entrar",
+    "register": "Criar conta"
+  },
+  "hero": {
+    "badge": "Plataforma Acadêmica para Revisão Sistemática",
+    "title": "Conduza Revisões Sistemáticas de Literatura com rigor e colaboração",
+    "subtitle": "Importe referências em lote, realize triagem cega em equipe com resolução de conflitos e organize sua codificação qualitativa em um único ambiente.",
+    "cta_primary": "Começar gratuitamente",
+    "cta_secondary": "Já tenho uma conta",
+    "cta_dashboard": "Ir para o meu Dashboard"
+  },
+  "features": {
+    "section_title": "Fluxo completo de pesquisa",
+    "import": {
+      "title": "Importação em Lote (.RIS)",
+      "description": "Carregue bases bibliográficas completas com detecção automática de duplicatas por DOI e título."
+    },
+    "screening": {
+      "title": "Triagem Cega Colaborativa",
+      "description": "Avalie artigos sem viés entre pesquisadores, use atalhos de teclado e resolva divergências com veredito administrativo."
+    },
+    "coding": {
+      "title": "Codificação Qualitativa",
+      "description": "Construa seu codebook dinâmico com tags temáticas coloridas e analise cada artigo em modo foco."
+    },
+    "team": {
+      "title": "Gestão de Equipe e Papéis",
+      "description": "Convide colaboradores por e-mail e controle permissões entre proprietários, administradores e revisores."
+    }
+  },
+  "footer": {
+    "tagline": "PeerCorpus - Ferramenta de apoio à Revisão Sistemática de Literatura."
+  }
+}

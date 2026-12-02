@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "PeerCorpus — Collaborative Systematic Literature Review"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "login": "Log in",
+    "register": "Register"
+  },
+  "hero": {
+    "badge": "Academic Platform for Systematic Reviews",
+    "title": "Conduct Systematic Literature Reviews with rigor and collaboration",
+    "subtitle": "Batch-import references, run blind team screening with conflict resolution, and organize your qualitative coding in a single workspace.",
+    "cta_primary": "Get started for free",
+    "cta_secondary": "I already have an account",
+    "cta_dashboard": "Go to my Dashboard"
+  },
+  "features": {
+    "section_title": "End-to-end research workflow",
+    "import": {
+      "title": "Batch Import (.RIS)",
+      "description": "Upload bibliographic datasets with automatic duplicate detection by DOI and title."
+    },
+    "screening": {
+      "title": "Blind Collaborative Screening",
+      "description": "Evaluate articles independently without reviewer bias, use keyboard shortcuts, and resolve disagreements with admin adjudication."
+    },
+    "coding": {
+      "title": "Qualitative Coding",
+      "description": "Build a dynamic codebook with color-coded thematic tags and analyze each article in focus mode."
+    },
+    "team": {
+      "title": "Team & Role Management",
+      "description": "Invite collaborators via email and manage permissions across owners, administrators, and reviewers."
+    }
+  },
+  "footer": {
+    "tagline": "PeerCorpus - Systematic Literature Review research workspace."
+  }
+}
