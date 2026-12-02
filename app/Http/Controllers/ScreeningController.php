@@ -9,7 +9,8 @@ use Inertia\Inertia;
 
 class ScreeningController extends Controller
 {
-    private function getUserRole(Project $project, $userId) {
+    private function getUserRole(Project $project, $userId)
+    {
         if ($project->owner_id === $userId) return 'owner';
         $member = $project->team()->where('user_id', $userId)->first();
         return $member ? $member->pivot->role : null;
@@ -20,25 +21,66 @@ class ScreeningController extends Controller
         $userId = auth()->id();
         $role = $this->getUserRole($project, $userId);
 
-        if (!$role) abort(403, 'Você não tem permissão para acessar a triagem deste projeto.');
+        if (!$role) {
+            abort(403, 'Você não tem permissão para acessar a triagem deste projeto.');
+        }
 
         $currentFilter = $request->query('filter', 'pending');
 
-        // Carrega os artigos e INJETA os votos e os nomes de quem votou
-        $articles = $project->articles()
-            ->with(['votes.user:id,name']) 
-            ->when($currentFilter !== 'all', function ($query) use ($currentFilter) {
-                $query->where('status', $currentFilter);
-            })
-            ->paginate(5)
-            ->withQueryString();
+        // 1. Query base filtrada pela perspectiva INDIVIDUAL do pesquisador (Blind Screening)
+        $query = $project->articles()->with(['votes.user:id,name']);
 
+        if ($currentFilter === 'pending') {
+            // Pendentes PARA ESTE USUÁRIO (ele ainda não deu voto normal neste artigo, e o artigo não foi resolvido por um admin)
+            $query->whereDoesntHave('votes', function ($q) use ($userId) {
+                $q->where('user_id', $userId)->where('is_resolution', false);
+            })->whereDoesntHave('votes', function ($q) {
+                $q->where('is_resolution', true);
+            });
+        } elseif ($currentFilter === 'included') {
+            // Artigos que ESTE USUÁRIO aceitou
+            $query->whereHas('votes', function ($q) use ($userId) {
+                $q->where('user_id', $userId)->where('is_resolution', false)->where('vote', 'included');
+            });
+        } elseif ($currentFilter === 'excluded') {
+            // Artigos que ESTE USUÁRIO rejeitou
+            $query->whereHas('votes', function ($q) use ($userId) {
+                $q->where('user_id', $userId)->where('is_resolution', false)->where('vote', 'excluded');
+            });
+        } elseif ($currentFilter === 'conflict') {
+            // Conflitos globais do projeto (visão compartilhada para desempate)
+            $query->where('status', 'conflict');
+        }
+        // Se $currentFilter === 'all', retorna todos os artigos do projeto sem filtro
+
+        $articles = $query->paginate(5)->withQueryString();
+
+        // 2. Garante o cegamento (Blind): oculta os votos dos colegas se o usuário logado ainda não votou neste artigo
+        $articles->getCollection()->transform(function ($article) use ($userId) {
+            $userHasVoted = $article->votes->contains(fn($v) => $v->user_id === $userId && !$v->is_resolution);
+            $hasResolution = $article->votes->contains(fn($v) => $v->is_resolution);
+
+            if (!$userHasVoted && !$hasResolution) {
+                $article->setRelation('votes', collect([]));
+            }
+
+            return $article;
+        });
+
+        // 3. Estatísticas individuais do pesquisador + conflitos globais
         $stats = [
             'total' => $project->articles()->count(),
-            'pending' => $project->articles()->where('status', 'pending')->count(),
-            'included' => $project->articles()->where('status', 'included')->count(),
-            'excluded' => $project->articles()->where('status', 'excluded')->count(),
-            'conflict' => $project->articles()->where('status', 'conflict')->count(), // Nova estatística
+            'pending' => $project->articles()
+                ->whereDoesntHave('votes', fn($q) => $q->where('user_id', $userId)->where('is_resolution', false))
+                ->whereDoesntHave('votes', fn($q) => $q->where('is_resolution', true))
+                ->count(),
+            'included' => $project->articles()
+                ->whereHas('votes', fn($q) => $q->where('user_id', $userId)->where('is_resolution', false)->where('vote', 'included'))
+                ->count(),
+            'excluded' => $project->articles()
+                ->whereHas('votes', fn($q) => $q->where('user_id', $userId)->where('is_resolution', false)->where('vote', 'excluded'))
+                ->count(),
+            'conflict' => $project->articles()->where('status', 'conflict')->count(),
         ];
 
         return Inertia::render('Projects/Screening', [
@@ -46,7 +88,7 @@ class ScreeningController extends Controller
             'articles' => $articles,
             'stats' => $stats,
             'currentFilter' => $currentFilter,
-            'currentUserRole' => $role // Enviamos o papel para o Vue saber se mostra o botão de desempate
+            'currentUserRole' => $role,
         ]);
     }
 
@@ -58,7 +100,7 @@ class ScreeningController extends Controller
 
         $validated = $request->validate([
             'status' => 'required|in:pending,included,excluded',
-            'is_resolution' => 'boolean'
+            'is_resolution' => 'boolean',
         ]);
 
         $isResolution = $request->input('is_resolution', false);
@@ -67,9 +109,12 @@ class ScreeningController extends Controller
             abort(403, 'Apenas administradores podem resolver conflitos.');
         }
 
-        // 1. Grava ou Remove o voto individual
+        // 1. Grava ou remove o voto individual
         if ($validated['status'] === 'pending') {
-            $article->votes()->where('user_id', $userId)->where('is_resolution', $isResolution)->delete();
+            $article->votes()
+                ->where('user_id', $userId)
+                ->where('is_resolution', $isResolution)
+                ->delete();
         } else {
             $article->votes()->updateOrCreate(
                 ['user_id' => $userId, 'is_resolution' => $isResolution],
@@ -77,22 +122,20 @@ class ScreeningController extends Controller
             );
         }
 
-        // 2. Recalcula o Status Geral do Artigo
+        // 2. Recalcula o status global do artigo (usado para o Codebook, Dashboard e aba Conflitos)
         $resolutionVote = $article->votes()->where('is_resolution', true)->latest()->first();
-        
+
         if ($resolutionVote) {
-            // Se o Admin deu o veredito, a palavra dele é lei
             $article->update(['status' => $resolutionVote->vote]);
         } else {
-            // Calcula democraticamente
             $votes = $article->votes()->where('is_resolution', false)->pluck('vote');
-            
+
             if ($votes->contains('included') && $votes->contains('excluded')) {
                 $article->update(['status' => 'conflict']);
             } elseif ($votes->isNotEmpty()) {
-                $article->update(['status' => $votes->first()]); // Todos votaram igual
+                $article->update(['status' => $votes->first()]);
             } else {
-                $article->update(['status' => 'pending']); // Nenhum voto restante
+                $article->update(['status' => 'pending']);
             }
         }
 

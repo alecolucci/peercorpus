@@ -21,26 +21,27 @@
         <Link :href="route('projects.screening', { project: project.id, filter: 'pending' })" 
               :class="currentFilter === 'pending' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-200'" 
               class="px-4 py-2 rounded-md text-sm font-medium border transition">
-          Pendentes ({{ stats.pending }})
-        </Link>
-        
-        <Link :href="route('projects.screening', { project: project.id, filter: 'conflict' })" 
-              :class="currentFilter === 'conflict' ? 'bg-orange-500 text-white border-orange-600 shadow-sm' : 'bg-white text-orange-600 hover:bg-orange-50 border-orange-200'" 
-              class="px-4 py-2 rounded-md text-sm font-medium border transition flex gap-2 items-center">
-          Conflitos 
-          <span v-if="stats.conflict > 0" class="bg-white text-orange-600 text-xs px-2 py-0.5 rounded-full font-bold">{{ stats.conflict }}</span>
+          Meus Pendentes ({{ stats.pending }})
         </Link>
         
         <Link :href="route('projects.screening', { project: project.id, filter: 'included' })" 
               :class="currentFilter === 'included' ? 'bg-green-600 text-white border-green-600 shadow-sm' : 'bg-white text-green-700 hover:bg-green-50 border-green-200'" 
               class="px-4 py-2 rounded-md text-sm font-medium border transition">
-          Aceitos ({{ stats.included }})
+          Meus Aceitos ({{ stats.included }})
         </Link>
         
         <Link :href="route('projects.screening', { project: project.id, filter: 'excluded' })" 
               :class="currentFilter === 'excluded' ? 'bg-red-600 text-white border-red-600 shadow-sm' : 'bg-white text-red-700 hover:bg-red-50 border-red-200'" 
               class="px-4 py-2 rounded-md text-sm font-medium border transition">
-          Rejeitados ({{ stats.excluded }})
+          Meus Rejeitados ({{ stats.excluded }})
+        </Link>
+
+        <!-- Aba de Conflitos Globais -->
+        <Link :href="route('projects.screening', { project: project.id, filter: 'conflict' })" 
+              :class="currentFilter === 'conflict' ? 'bg-orange-500 text-white border-orange-600 shadow-sm' : 'bg-white text-orange-600 hover:bg-orange-50 border-orange-200'" 
+              class="px-4 py-2 rounded-md text-sm font-medium border transition flex gap-2 items-center">
+          Conflitos da Equipe
+          <span v-if="stats.conflict > 0" class="bg-white text-orange-600 text-xs px-2 py-0.5 rounded-full font-bold">{{ stats.conflict }}</span>
         </Link>
         
         <Link :href="route('projects.screening', { project: project.id, filter: 'all' })" 
