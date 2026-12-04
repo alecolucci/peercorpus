@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Screening - {project}"
+  },
+  "header": {
+    "heading": "Screening: {project}",
+    "shortcut_hint_prefix": "Use the",
+    "shortcut_key": "Arrow keys",
+    "shortcut_hint_suffix": "(Left/Right) on your keyboard to review quickly.",
+    "back_to_project": "← Back to Project"
+  },
+  "filters": {
+    "pending": "My Pending ({count})",
+    "included": "My Included ({count})",
+    "excluded": "My Excluded ({count})",
+    "conflict": "Team Conflicts",
+    "all": "All ({count})"
+  },
+  "article": {
+    "doi": "DOI: {doi}",
+    "abstract_label": "Abstract",
+    "no_abstract": "No abstract available."
+  },
+  "votes": {
+    "title": "Team Votes",
+    "included": "Included",
+    "excluded": "Excluded",
+    "final_verdict": "★ Final Verdict",
+    "awaiting_verdict": "Awaiting Final Verdict",
+    "force_include": "Force Include",
+    "force_exclude": "Force Exclude"
+  },
+  "actions": {
+    "keyboard_hint": "Press ← to Reject or → to Accept",
+    "reject": "← Reject",
+    "undo": "Undo",
+    "accept": "Accept →"
+  },
+  "empty": {
+    "title": "No articles found here.",
+    "subtitle": "All clear in this category!"
+  }
+}

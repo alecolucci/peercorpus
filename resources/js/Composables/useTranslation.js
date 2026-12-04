@@ -19,8 +19,17 @@ export function useTranslation() {
       return key;
     }
 
+    // Suporte básico a pluralização no formato "singular | plural"
+    if (value.includes('|') && replacements.count !== undefined) {
+      const parts = value.split('|').map((part) => part.trim());
+      const count = Number(replacements.count);
+      value = count === 1 ? parts[0] : (parts[1] ?? parts[0]);
+    }
+
     Object.entries(replacements).forEach(([placeholder, replacement]) => {
-      value = value.replaceAll(`:${placeholder}`, String(replacement));
+      value = value
+        .replaceAll(`:${placeholder}`, String(replacement))
+        .replaceAll(`{${placeholder}}`, String(replacement));
     });
 
     return value;

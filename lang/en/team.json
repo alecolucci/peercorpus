@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Team — {project}"
+  },
+  "header": {
+    "heading": "Review Team",
+    "project_label": "Project: {title}",
+    "back_to_project": "← Back to Project"
+  },
+  "add_member": {
+    "title": "Add New Member",
+    "email_label": "Researcher Email",
+    "email_placeholder": "example@university.edu",
+    "role_label": "Role",
+    "submit": "Invite"
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Administrator",
+    "admin_short": "Admin",
+    "collaborator": "Collaborator"
+  },
+  "invitations": {
+    "title": "Pending Invitations (Awaiting Registration)",
+    "cancel": "Cancel",
+    "cancel_confirm": "Cancel this pending invitation? The user will no longer be able to access the project after creating an account."
+  },
+  "members": {
+    "title": "Current Members ({count})",
+    "you": "You",
+    "remove": "Remove",
+    "remove_confirm": "Remove {name} from the project? They will immediately lose access to this review."
+  }
+}

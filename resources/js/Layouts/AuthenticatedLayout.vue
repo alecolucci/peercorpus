@@ -43,6 +43,13 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     {{ t('ui.nav.dashboard') }}
                                 </NavLink>
+
+                                <NavLink
+                                    :href="route('projects.index')"
+                                    :active="route().current('projects.index')"
+                                >
+                                    {{ t('ui.nav.projects') }}
+                                </NavLink>
                             </div>
                         </div>
 
@@ -150,6 +157,12 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('dashboard')"
                         >
                             {{ t('ui.nav.dashboard') }}
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('projects.index')"
+                            :active="route().current('projects.index')"
+                        >
+                            {{ t('ui.nav.projects') }}
                         </ResponsiveNavLink>
                     </div>
 

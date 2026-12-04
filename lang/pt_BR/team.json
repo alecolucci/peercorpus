@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Equipe — {project}"
+  },
+  "header": {
+    "heading": "Equipe da Revisão",
+    "project_label": "Projeto: {title}",
+    "back_to_project": "← Voltar ao Projeto"
+  },
+  "add_member": {
+    "title": "Adicionar Novo Membro",
+    "email_label": "E-mail do Pesquisador",
+    "email_placeholder": "exemplo@universidade.edu",
+    "role_label": "Permissão",
+    "submit": "Convidar"
+  },
+  "roles": {
+    "owner": "Proprietário",
+    "admin": "Administrador",
+    "admin_short": "Admin",
+    "collaborator": "Colaborador"
+  },
+  "invitations": {
+    "title": "Convites Pendentes (Aguardando Cadastro)",
+    "cancel": "Cancelar",
+    "cancel_confirm": "Cancelar este convite pendente? O usuário não poderá mais acessar o projeto após criar a conta."
+  },
+  "members": {
+    "title": "Membros Atuais ({count})",
+    "you": "Você",
+    "remove": "Remover",
+    "remove_confirm": "Remover {name} do projeto? Ele perderá acesso a esta revisão imediatamente."
+  }
+}

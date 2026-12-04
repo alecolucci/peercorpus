@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Projetos",
+    "show_title": "{title} - Projeto",
+    "edit_title": "Editar - {title}",
+    "create_title": "Novo Projeto"
+  },
+  "create": {
+    "heading": "Criar Nova Revisão Sistemática",
+    "subtitle": "Preencha os detalhes do projeto para iniciar sua revisão sistemática.",
+    "back_to_projects": "← Voltar aos Projetos",
+    "title_label": "Título do Projeto",
+    "title_placeholder": "Ex: Impactos da IA na Educação Superior",
+    "description_label": "Descrição / Pergunta de Pesquisa (Opcional)",
+    "cancel": "Cancelar",
+    "submit": "Salvar Projeto"
+  },
+  "edit": {
+    "heading": "Editar Revisão: {title}",
+    "subtitle": "Atualize as informações do projeto conforme necessário.",
+    "back_to_projects": "← Voltar aos Projetos",
+    "title_label": "Título do Projeto",
+    "description_label": "Descrição / Pergunta de Pesquisa",
+    "cancel": "Cancelar",
+    "submit": "Atualizar Projeto"
+  },
+  "importer": {
+    "title": "Importar Referências (.RIS)",
+    "select_file": "Clique para selecionar um arquivo .RIS",
+    "max_size": "Tamanho máximo: 10MB",
+    "start_import": "Iniciar Importação",
+    "uploading": "Enviando arquivo...",
+    "processing": "Processando lotes e deduplicando...",
+    "processing_progress": "Processando {current} de {total} artigos...",
+    "completed_title": "Importação Concluída!",
+    "inserted": "Inseridos",
+    "duplicates": "Duplicatas Ignoradas",
+    "import_another": "Importar outro arquivo",
+    "errors": {
+      "invalid_file": "Por favor, selecione um arquivo .RIS válido.",
+      "upload_failed": "Erro ao fazer upload do arquivo.",
+      "batch_failed": "Erro no Lote {page}: {message}"
+    }
+  },
+  "index": {
+    "heading": "Meus Projetos",
+    "new_project": "+ Novo Projeto",
+    "empty_title": "Nenhum projeto encontrado",
+    "empty_description": "Comece criando sua primeira revisão sistemática.",
+    "no_description": "Sem descrição.",
+    "articles_count": "{count} artigo | {count} artigos",
+    "open_panel": "Abrir Painel",
+    "edit": "Editar",
+    "status": {
+      "setup": "Configuração",
+      "screening": "Triagem",
+      "coding": "Codificação",
+      "completed": "Concluído"
+    }
+  },
+  "show": {
+    "status_label": "Status: {status}",
+    "team": "Equipe",
+    "delete_project": "Excluir Projeto",
+    "delete_confirm": "Tem certeza que deseja excluir esta revisão e TODOS os artigos importados? Esta ação é irreversível.",
+    "overview": {
+      "title": "Visão Geral",
+      "no_description": "Nenhuma descrição fornecida.",
+      "imported": "Importados",
+      "triaged": "Triados",
+      "coded": "Codificados"
+    },
+    "screening": {
+      "title": "Módulo de Triagem (Screening)",
+      "subtitle": "Leitura de Títulos e Resumos para aprovação.",
+      "step": "Etapa 1",
+      "team_progress": "Progresso da Equipe",
+      "completed_percent": "{percent}% concluído",
+      "remaining_pending": "Restam: {count} pendentes",
+      "accepted_count": "{count} aceitos",
+      "rejected_count": "{count} rejeitados",
+      "continue_screening": "Continuar Triagem ➔",
+      "access_reviews": "Acessar Revisões"
+    },
+    "coding": {
+      "title": "Módulo de Codificação (Codebook)",
+      "subtitle": "Criação de códigos temáticos e análise qualitativa dos artigos aprovados.",
+      "step": "Etapa 2",
+      "analysis_progress": "Progresso da Análise",
+      "completed_percent": "{percent}% concluído",
+      "approved_in_screening": "Aprovados na Triagem: {count} artigos",
+      "analyzed_count": "{count} analisados",
+      "access_codebook": "Acessar Codebook ➔"
+    }
+  }
+}

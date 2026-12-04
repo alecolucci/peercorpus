@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Dashboard"
+  },
+  "header": {
+    "heading": "Dashboard"
+  },
+  "welcome": {
+    "greeting": "Olá, {name}!",
+    "subtitle": "Bem-vindo de volta ao seu painel de revisões sistemáticas.",
+    "active_projects": "Projetos Ativos",
+    "new_review": "+ Nova Revisão"
+  },
+  "recent": {
+    "title": "Projetos Recentes",
+    "view_all": "Ver todos →",
+    "member_badge_title": "Você é membro desta equipe",
+    "references_count": "{count} referência | {count} referências",
+    "access_review": "Acessar Revisão",
+    "empty": {
+      "title": "Nenhum projeto encontrado",
+      "subtitle": "Comece sua primeira revisão sistemática ou aguarde um convite.",
+      "cta": "Criar Projeto"
+    }
+  }
+}

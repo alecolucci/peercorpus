@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Projects",
+    "show_title": "{title} - Project",
+    "edit_title": "Edit - {title}",
+    "create_title": "New Project"
+  },
+  "create": {
+    "heading": "Create New Systematic Review",
+    "subtitle": "Fill in the project details to start your systematic review.",
+    "back_to_projects": "← Back to Projects",
+    "title_label": "Project Title",
+    "title_placeholder": "Ex: Impacts of AI in Higher Education",
+    "description_label": "Description / Research Question (Optional)",
+    "cancel": "Cancel",
+    "submit": "Save Project"
+  },
+  "edit": {
+    "heading": "Edit Review: {title}",
+    "subtitle": "Update the project information as needed.",
+    "back_to_projects": "← Back to Projects",
+    "title_label": "Project Title",
+    "description_label": "Description / Research Question",
+    "cancel": "Cancel",
+    "submit": "Update Project"
+  },
+  "importer": {
+    "title": "Import References (.RIS)",
+    "select_file": "Click to select a .RIS file",
+    "max_size": "Max size: 10MB",
+    "start_import": "Start Import",
+    "uploading": "Uploading file...",
+    "processing": "Processing batches and deduplicating...",
+    "processing_progress": "Processing {current} of {total} articles...",
+    "completed_title": "Import Completed!",
+    "inserted": "Inserted",
+    "duplicates": "Duplicates Skipped",
+    "import_another": "Import another file",
+    "errors": {
+      "invalid_file": "Please select a valid .RIS file.",
+      "upload_failed": "Error uploading the file.",
+      "batch_failed": "Error in Batch {page}: {message}"
+    }
+  },
+  "index": {
+    "heading": "My Projects",
+    "new_project": "+ New Project",
+    "empty_title": "No projects found",
+    "empty_description": "Start by creating your first systematic review.",
+    "no_description": "No description.",
+    "articles_count": "{count} article | {count} articles",
+    "open_panel": "Open Workspace",
+    "edit": "Edit",
+    "status": {
+      "setup": "Setup",
+      "screening": "Screening",
+      "coding": "Coding",
+      "completed": "Completed"
+    }
+  },
+  "show": {
+    "status_label": "Status: {status}",
+    "team": "Team",
+    "delete_project": "Delete Project",
+    "delete_confirm": "Are you sure you want to delete this review and ALL imported articles? This action cannot be undone.",
+    "overview": {
+      "title": "Overview",
+      "no_description": "No description provided.",
+      "imported": "Imported",
+      "triaged": "Screened",
+      "coded": "Coded"
+    },
+    "screening": {
+      "title": "Screening Module",
+      "subtitle": "Title and abstract review for inclusion.",
+      "step": "Step 1",
+      "team_progress": "Team Progress",
+      "completed_percent": "{percent}% completed",
+      "remaining_pending": "Remaining: {count} pending",
+      "accepted_count": "{count} included",
+      "rejected_count": "{count} excluded",
+      "continue_screening": "Continue Screening ➔",
+      "access_reviews": "View Reviews"
+    },
+    "coding": {
+      "title": "Coding Module (Codebook)",
+      "subtitle": "Create thematic codes and perform qualitative analysis on included articles.",
+      "step": "Step 2",
+      "analysis_progress": "Analysis Progress",
+      "completed_percent": "{percent}% completed",
+      "approved_in_screening": "Included in Screening: {count} articles",
+      "analyzed_count": "{count} coded",
+      "access_codebook": "Open Codebook ➔"
+    }
+  }
+}

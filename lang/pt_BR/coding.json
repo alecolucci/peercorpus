@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Codificação - {project}"
+  },
+  "header": {
+    "heading": "Codificação: {project}",
+    "progress_summary": "Artigos Codificados: {coded} de {included}",
+    "back_to_project": "← Voltar ao Projeto"
+  },
+  "reader": {
+    "article_pagination": "Artigo {current} de {last}",
+    "prev": "← Anterior",
+    "next": "Próximo →",
+    "abstract_label": "Resumo (Abstract)",
+    "no_abstract": "Nenhum resumo disponível."
+  },
+  "codebook": {
+    "create_title": "Criar Novo Código",
+    "create_placeholder": "Ex: Metodologia Qualitativa",
+    "color_title": "Cor da Tag",
+    "apply_title": "Aplicar Códigos",
+    "empty": "Seu codebook está vazio. Crie uma tag acima."
+  },
+  "empty": {
+    "title": "Nenhum artigo aceito ainda.",
+    "description": "Você precisa aprovar (incluir) artigos na etapa de Triagem antes de começar a codificar.",
+    "go_to_screening": "Ir para a Triagem →"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Coding - {project}"
+  },
+  "header": {
+    "heading": "Coding: {project}",
+    "progress_summary": "Coded Articles: {coded} of {included}",
+    "back_to_project": "← Back to Project"
+  },
+  "reader": {
+    "article_pagination": "Article {current} of {last}",
+    "prev": "← Previous",
+    "next": "Next →",
+    "abstract_label": "Abstract",
+    "no_abstract": "No abstract available."
+  },
+  "codebook": {
+    "create_title": "Create New Code",
+    "create_placeholder": "Ex: Qualitative Methodology",
+    "color_title": "Tag Color",
+    "apply_title": "Apply Codes",
+    "empty": "Your codebook is empty. Create a tag above."
+  },
+  "empty": {
+    "title": "No accepted articles yet.",
+    "description": "You need to approve (include) articles in the Screening stage before you can start coding.",
+    "go_to_screening": "Go to Screening →"
+  }
+}

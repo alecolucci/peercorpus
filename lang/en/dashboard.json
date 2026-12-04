@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Dashboard"
+  },
+  "header": {
+    "heading": "Dashboard"
+  },
+  "welcome": {
+    "greeting": "Hello, {name}!",
+    "subtitle": "Welcome back to your systematic review workspace.",
+    "active_projects": "Active Projects",
+    "new_review": "+ New Review"
+  },
+  "recent": {
+    "title": "Recent Projects",
+    "view_all": "View all →",
+    "member_badge_title": "You are a member of this team",
+    "references_count": "{count} reference | {count} references",
+    "access_review": "Open Review",
+    "empty": {
+      "title": "No projects found",
+      "subtitle": "Start your first systematic review or wait for an invitation.",
+      "cta": "Create Project"
+    }
+  }
+}

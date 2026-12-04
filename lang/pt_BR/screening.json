@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Triagem - {project}"
+  },
+  "header": {
+    "heading": "Triagem (Screening): {project}",
+    "shortcut_hint_prefix": "Utilize as",
+    "shortcut_key": "Setas",
+    "shortcut_hint_suffix": "do teclado (Esquerda/Direita) para avaliar rapidamente.",
+    "back_to_project": "← Voltar ao Projeto"
+  },
+  "filters": {
+    "pending": "Meus Pendentes ({count})",
+    "included": "Meus Aceitos ({count})",
+    "excluded": "Meus Rejeitados ({count})",
+    "conflict": "Conflitos da Equipe",
+    "all": "Todos ({count})"
+  },
+  "article": {
+    "doi": "DOI: {doi}",
+    "abstract_label": "Abstract",
+    "no_abstract": "Nenhum resumo disponível."
+  },
+  "votes": {
+    "title": "Votos da Equipe",
+    "included": "Aceitou",
+    "excluded": "Rejeitou",
+    "final_verdict": "★ Veredito Final",
+    "awaiting_verdict": "Aguardando Veredito Final",
+    "force_include": "Forçar Aceitação",
+    "force_exclude": "Forçar Rejeição"
+  },
+  "actions": {
+    "keyboard_hint": "Pressione ← para Rejeitar ou → para Aceitar",
+    "reject": "← Rejeitar",
+    "undo": "Desfazer",
+    "accept": "Aceitar →"
+  },
+  "empty": {
+    "title": "Nenhum artigo encontrado aqui.",
+    "subtitle": "Tudo limpo nesta categoria!"
+  }
+}
