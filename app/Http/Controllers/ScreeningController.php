@@ -117,7 +117,7 @@ class ScreeningController extends Controller
                 ->delete();
         } else {
             $article->votes()->updateOrCreate(
-                ['user_id' => $userId, 'is_resolution', $isResolution],
+                ['user_id' => $userId, 'is_resolution' => $isResolution],
                 ['vote' => $validated['status']]
             );
         }
