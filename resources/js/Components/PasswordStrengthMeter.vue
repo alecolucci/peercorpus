@@ -3,7 +3,9 @@
     <!-- Barra de Progresso e Status Geral -->
     <div>
       <div class="flex justify-between items-center text-xs mb-1">
-        <span class="text-gray-500 font-medium">Força da senha</span>
+        <span class="text-gray-500 font-medium">
+          {{ t('ui.password_strength.title') }}
+        </span>
         <span :class="strengthConfig.textClass" class="font-semibold transition-colors">
           {{ strengthConfig.label }}
         </span>
@@ -57,6 +59,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { useTranslation } from '@/Composables/useTranslation';
 
 const props = defineProps({
   password: {
@@ -65,6 +68,8 @@ const props = defineProps({
   },
 });
 
+const { t } = useTranslation();
+
 // Avalia cada regra sincronizada com o AppServiceProvider
 const rules = computed(() => {
   const pwd = props.password || '';
@@ -72,22 +77,22 @@ const rules = computed(() => {
   return [
     {
       id: 'length',
-      label: 'Mínimo de 8 caracteres',
+      label: t('ui.password_strength.rules.length'),
       passed: pwd.length >= 8,
     },
     {
       id: 'case',
-      label: 'Maiúscula e minúscula',
+      label: t('ui.password_strength.rules.case'),
       passed: /[a-z]/.test(pwd) && /[A-Z]/.test(pwd),
     },
     {
       id: 'number',
-      label: 'Pelo menos 1 número',
+      label: t('ui.password_strength.rules.number'),
       passed: /\d/.test(pwd),
     },
     {
       id: 'symbol',
-      label: 'Pelo menos 1 símbolo (@, #, !...)',
+      label: t('ui.password_strength.rules.symbol'),
       passed: /[^A-Za-z0-9]/.test(pwd),
     },
   ];
@@ -100,7 +105,7 @@ const passedCount = computed(() => rules.value.filter((r) => r.passed).length);
 const strengthConfig = computed(() => {
   if (!props.password) {
     return {
-      label: 'Aguardando digitação',
+      label: t('ui.password_strength.waiting'),
       width: '0%',
       barClass: 'bg-gray-300',
       textClass: 'text-gray-400',
@@ -111,28 +116,28 @@ const strengthConfig = computed(() => {
     case 0:
     case 1:
       return {
-        label: 'Muito fraca',
+        label: t('ui.password_strength.very_weak'),
         width: '25%',
         barClass: 'bg-red-500',
         textClass: 'text-red-600',
       };
     case 2:
       return {
-        label: 'Fraca',
+        label: t('ui.password_strength.weak'),
         width: '50%',
         barClass: 'bg-orange-500',
         textClass: 'text-orange-600',
       };
     case 3:
       return {
-        label: 'Quase forte',
+        label: t('ui.password_strength.almost_strong'),
         width: '75%',
         barClass: 'bg-yellow-500',
         textClass: 'text-yellow-600',
       };
     case 4:
       return {
-        label: 'Forte',
+        label: t('ui.password_strength.strong'),
         width: '100%',
         barClass: 'bg-emerald-500',
         textClass: 'text-emerald-600',

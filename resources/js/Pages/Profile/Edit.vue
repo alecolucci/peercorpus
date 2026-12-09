@@ -4,6 +4,7 @@ import DeleteUserForm from './Partials/DeleteUserForm.vue';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm.vue';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm.vue';
 import { Head } from '@inertiajs/vue3';
+import { useTranslation } from '@/Composables/useTranslation';
 
 defineProps({
     mustVerifyEmail: {
@@ -13,17 +14,19 @@ defineProps({
         type: String,
     },
 });
+
+const { t } = useTranslation();
 </script>
 
 <template>
-    <Head title="Profile" />
+    <Head :title="t('profile.meta.title')" />
 
     <AuthenticatedLayout>
         <template #header>
             <h2
                 class="text-xl font-semibold leading-tight text-gray-800"
             >
-                Profile
+                {{ t('profile.header.heading') }}
             </h2>
         </template>
 

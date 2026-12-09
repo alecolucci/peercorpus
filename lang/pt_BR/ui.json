@@ -15,5 +15,19 @@
     "cancel": "Cancelar",
     "back": "Voltar",
     "loading": "Carregando..."
+  },
+  "password_strength": {
+    "title": "Força da senha",
+    "waiting": "Aguardando digitação",
+    "very_weak": "Muito fraca",
+    "weak": "Fraca",
+    "almost_strong": "Quase forte",
+    "strong": "Forte",
+    "rules": {
+      "length": "Mínimo de 8 caracteres",
+      "case": "Maiúscula e minúscula",
+      "number": "Pelo menos 1 número",
+      "symbol": "Pelo menos 1 símbolo (@, #, !...)"
+    }
   }
 }

@@ -15,5 +15,19 @@
     "cancel": "Cancel",
     "back": "Back",
     "loading": "Loading..."
+  },
+  "password_strength": {
+    "title": "Password strength",
+    "waiting": "Waiting for input",
+    "very_weak": "Very weak",
+    "weak": "Weak",
+    "almost_strong": "Almost strong",
+    "strong": "Strong",
+    "rules": {
+      "length": "At least 8 characters",
+      "case": "Uppercase and lowercase",
+      "number": "At least 1 number",
+      "symbol": "At least 1 symbol (@, #, !...)"
+    }
   }
 }
