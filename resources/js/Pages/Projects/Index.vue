@@ -37,13 +37,16 @@
             :key="project.id"
             class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 flex flex-col hover:shadow-md transition"
           >
-            <div class="flex justify-between items-start mb-4 gap-2">
+            <div class="flex justify-between items-center mb-4 gap-2">
               <h3 class="text-lg font-bold text-gray-900 truncate" :title="project.title">
                 {{ project.title }}
               </h3>
-              <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 uppercase shrink-0">
-                {{ statusLabel(project.status) }}
-              </span>
+              <span
+                  class="px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider"
+                  :class="project.status === 'setup' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'"
+                >
+                  {{ statusLabel(project.status) }}
+                </span>
             </div>
 
             <p class="text-sm text-gray-600 mb-4 line-clamp-2 flex-grow">

@@ -139,6 +139,8 @@ class ScreeningController extends Controller
             }
         }
 
+        $article->project->syncStatus();
+
         return back();
     }
 }

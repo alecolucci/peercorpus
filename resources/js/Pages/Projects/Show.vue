@@ -7,7 +7,7 @@
         <div>
           <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ project.title }}</h2>
           <p class="text-sm text-gray-500 mt-1">
-            {{ t('projects.show.status_label', { status: statusLabel(project.status) }) }}
+            Status: {{ statusLabel(project.status) }}
           </p>
         </div>
 

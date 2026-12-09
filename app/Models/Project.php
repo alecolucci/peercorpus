@@ -9,7 +9,6 @@ class Project extends Model
 {
     use HasFactory;
 
-    // Adicione esta propriedade indicando os campos liberados
     protected $fillable = [
         'title',
         'description',
@@ -31,5 +30,32 @@ class Project extends Model
 
     public function invitations() {
         return $this->hasMany(ProjectInvitation::class);
+    }
+
+    public function syncStatus(): string {
+        $totalArticles = $this->articles()->count();
+
+        if ($totalArticles === 0) {
+            $newStatus = 'setup';
+        } else {
+            $pendingCount = $this->articles()->where('status', 'pending')->count();
+            $conflictCount = $this->articles()->where('status', 'conflict')->count();
+            $includedCount = $this->articles()->where('status', 'included')->count();
+            $codedCount = $this->articles()->where('status', 'included')->has('tags')->count();
+
+            if ($pendingCount === 0 && $conflictCount === 0 && ($includedCount === 0 || $codedCount >= $includedCount)) {
+                $newStatus = 'completed';
+            } elseif ($includedCount > 0 && $pendingCount === 0 && $conflictCount === 0) {
+                $newStatus = 'coding';
+            } else {
+                $newStatus = 'screening';
+            }
+        }
+
+        if ($this->status !== $newStatus) {
+            $this->update(['status' => $newStatus]);
+        }
+
+        return $this->status;
     }
 }

@@ -111,6 +111,8 @@ class ArticleImportController extends Controller
         
         if ($isLastBatch) {
             Storage::delete($path);
+            $project->syncStatus();
+            
             return response()->json([
                 'status' => 'completed',
                 'inserted' => count($newArticles),
