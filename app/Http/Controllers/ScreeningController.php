@@ -22,7 +22,7 @@ class ScreeningController extends Controller
         $role = $this->getUserRole($project, $userId);
 
         if (!$role) {
-            abort(403, 'Você não tem permissão para acessar a triagem deste projeto.');
+            abort(403, __('projects.screening.errors.access_denied'));
         }
 
         $currentFilter = $request->query('filter', 'pending');
@@ -106,7 +106,7 @@ class ScreeningController extends Controller
         $isResolution = $request->input('is_resolution', false);
 
         if ($isResolution && !in_array($role, ['owner', 'admin'])) {
-            abort(403, 'Apenas administradores podem resolver conflitos.');
+            abort(403, __('projects.screening.errors.admin_only_resolution'));
         }
 
         // 1. Grava ou remove o voto individual
@@ -117,7 +117,7 @@ class ScreeningController extends Controller
                 ->delete();
         } else {
             $article->votes()->updateOrCreate(
-                ['user_id' => $userId, 'is_resolution' => $isResolution],
+                ['user_id' => $userId, 'is_resolution', $isResolution],
                 ['vote' => $validated['status']]
             );
         }

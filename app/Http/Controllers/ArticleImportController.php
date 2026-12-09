@@ -27,7 +27,9 @@ class ArticleImportController extends Controller
         $totalArticles = count($parsedArticles);
 
         if ($totalArticles === 0) {
-            return response()->json(['error' => 'Nenhum artigo encontrado no arquivo.'], 400);
+            return response()->json([
+                'error' => __('projects.importer.errors.no_articles_found'),
+            ], 400);
         }
 
         // Salva os dados em um arquivo JSON temporário no storage local da Hostinger

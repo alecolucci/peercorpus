@@ -18,7 +18,7 @@ class ProjectController extends Controller
                 $query->where('user_id', $userId);
             })
             // Carrega a relação com a equipe especificamente para o usuário logado
-            ->with(['team' => function($query) use ($userId) {
+            ->with(['team' => function ($query) use ($userId) {
                 $query->where('user_id', $userId);
             }])
             ->withCount('articles')
@@ -28,7 +28,7 @@ class ProjectController extends Controller
             ->map(function ($project) use ($userId) {
                 $isOwner = $project->owner_id === $userId;
                 $teamRole = $project->team->first()?->pivot->role;
-                
+
                 $project->can_edit = $isOwner || $teamRole === 'admin';
                 return $project;
             });
@@ -63,7 +63,8 @@ class ProjectController extends Controller
         // 2. Insere o criador na tabela pivot (project_users) como dono
         $project->team()->attach($request->user()->id, ['role' => 'owner']);
 
-        return redirect()->route('projects.index')->with('success', 'Projeto criado com sucesso!');
+        return redirect()->route('projects.index')
+            ->with('success', __('projects.messages.created'));
     }
 
     // Painel do Projeto (Onde ficará o importador)
@@ -74,11 +75,11 @@ class ProjectController extends Controller
         $isTeamMember = $project->team()->where('user_id', auth()->id())->exists();
 
         if (!$isOwner && !$isTeamMember) {
-            abort(403, 'Você não tem acesso a este projeto.');
+            abort(403, __('projects.errors.access_denied'));
         }
 
         $project->loadCount([
-            'articles', 
+            'articles',
             'articles as pending_count' => function ($query) { $query->where('status', 'pending'); },
             'articles as included_count' => function ($query) { $query->where('status', 'included'); },
             'articles as excluded_count' => function ($query) { $query->where('status', 'excluded'); },
@@ -97,7 +98,9 @@ class ProjectController extends Controller
         $isAdmin = $project->team()->where('user_id', auth()->id())->where('role', 'admin')->exists();
 
         // Apenas Donos ou Administradores podem editar título/descrição
-        if (!$isOwner && !$isAdmin) abort(403, 'Você não tem permissão para editar os dados deste projeto.');
+        if (!$isOwner && !$isAdmin) {
+            abort(403, __('projects.errors.edit_denied'));
+        }
 
         return Inertia::render('Projects/Edit', [
             'project' => $project
@@ -109,7 +112,9 @@ class ProjectController extends Controller
         $isOwner = $project->owner_id === auth()->id();
         $isAdmin = $project->team()->where('user_id', auth()->id())->where('role', 'admin')->exists();
 
-        if (!$isOwner && !$isAdmin) abort(403);
+        if (!$isOwner && !$isAdmin) {
+            abort(403, __('projects.errors.edit_denied'));
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -118,16 +123,20 @@ class ProjectController extends Controller
 
         $project->update($validated);
 
-        return redirect()->route('projects.index')->with('success', 'Projeto atualizado!');
+        return redirect()->route('projects.index')
+            ->with('success', __('projects.messages.updated'));
     }
 
     public function destroy(Project $project)
     {
         // APENAS o dono absoluto pode deletar o projeto e apagar a pesquisa
-        if ($project->owner_id !== auth()->id()) abort(403, 'Apenas o proprietário pode excluir o projeto.');
+        if ($project->owner_id !== auth()->id()) {
+            abort(403, __('projects.errors.delete_denied'));
+        }
 
         $project->delete();
 
-        return redirect()->route('projects.index')->with('success', 'Projeto excluído.');
+        return redirect()->route('projects.index')
+            ->with('success', __('projects.messages.deleted'));
     }
 }
