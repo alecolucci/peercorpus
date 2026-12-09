@@ -6,6 +6,8 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, useForm } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { useTranslation } from '@/Composables/useTranslation';
 
 const props = defineProps({
     email: {
@@ -18,11 +20,40 @@ const props = defineProps({
     },
 });
 
+const { t } = useTranslation();
+
 const form = useForm({
     token: props.token,
     email: props.email,
     password: '',
     password_confirmation: '',
+});
+
+const passwordErrors = computed(() => {
+    const err = form.errors.password;
+    if (!err) return '';
+    if (
+        err === 'validation.confirmed' ||
+        err.toLowerCase().includes('confirmação') ||
+        err.toLowerCase().includes('confirmation')
+    ) {
+        return '';
+    }
+    return err;
+});
+
+const confirmationError = computed(() => {
+    if (form.errors.password_confirmation) {
+        return form.errors.password_confirmation;
+    }
+    const err = form.errors.password;
+    if (
+        err === 'validation.confirmed' ||
+        (err && (err.toLowerCase().includes('confirmação') || err.toLowerCase().includes('confirmation')))
+    ) {
+        return err;
+    }
+    return '';
 });
 
 const submit = () => {
@@ -34,11 +65,11 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Reset Password" />
+        <Head :title="t('auth.reset_password.title')" />
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" :value="t('auth.reset_password.email')" />
 
                 <TextInput
                     id="email"
@@ -54,7 +85,7 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+                <InputLabel for="password" :value="t('auth.reset_password.password')" />
 
                 <TextInput
                     id="password"
@@ -67,13 +98,13 @@ const submit = () => {
 
                 <PasswordStrengthMeter :password="form.password" />
 
-                <InputError class="mt-2" :message="form.errors.password" />
+                <InputError class="mt-2" :message="passwordErrors" />
             </div>
 
             <div class="mt-4">
                 <InputLabel
                     for="password_confirmation"
-                    value="Confirm Password"
+                    :value="t('auth.reset_password.password_confirmation')"
                 />
 
                 <TextInput
@@ -87,7 +118,7 @@ const submit = () => {
 
                 <InputError
                     class="mt-2"
-                    :message="form.errors.password_confirmation"
+                    :message="confirmationError"
                 />
             </div>
 
@@ -96,7 +127,7 @@ const submit = () => {
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >
-                    Reset Password
+                    {{ t('auth.reset_password.submit') }}
                 </PrimaryButton>
             </div>
         </form>

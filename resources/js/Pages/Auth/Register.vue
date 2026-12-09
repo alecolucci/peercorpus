@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import PasswordStrengthMeter from '@/Components/PasswordStrengthMeter.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
@@ -6,6 +7,9 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { useTranslation } from '@/Composables/useTranslation';
+
+const { t } = useTranslation();
 
 const form = useForm({
     name: '',
@@ -19,15 +23,43 @@ const submit = () => {
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 };
+
+const passwordErrors = computed(() => {
+    const err = form.errors.password;
+    if (!err) return '';
+    // Se a mensagem for de confirmação, não exibe aqui; exibe embaixo de Confirmar senha
+    if (
+        err === 'validation.confirmed' ||
+        err.toLowerCase().includes('confirmação') ||
+        err.toLowerCase().includes('confirmation')
+    ) {
+        return '';
+    }
+    return err;
+});
+
+const confirmationError = computed(() => {
+    if (form.errors.password_confirmation) {
+        return form.errors.password_confirmation;
+    }
+    const err = form.errors.password;
+    if (
+        err === 'validation.confirmed' ||
+        (err && (err.toLowerCase().includes('confirmação') || err.toLowerCase().includes('confirmation')))
+    ) {
+        return err;
+    }
+    return '';
+});
 </script>
 
 <template>
     <GuestLayout>
-        <Head title="Register" />
+        <Head :title="t('auth.register.title')" />
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="name" value="Name" />
+                <InputLabel for="name" :value="t('auth.register.name')" />
 
                 <TextInput
                     id="name"
@@ -43,7 +75,7 @@ const submit = () => {
             </div>
 
             <div class="mt-4">
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" :value="t('auth.register.email')" />
 
                 <TextInput
                     id="email"
@@ -57,8 +89,9 @@ const submit = () => {
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
+            <!-- Campo Senha -->
             <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+                <InputLabel for="password" :value="t('auth.register.password')" />
 
                 <TextInput
                     id="password"
@@ -71,13 +104,14 @@ const submit = () => {
 
                 <PasswordStrengthMeter :password="form.password" />
 
-                <InputError class="mt-2" :message="form.errors.password" />
+                <InputError class="mt-2" :message="passwordErrors" />
             </div>
 
+            <!-- Campo Confirmar Senha -->
             <div class="mt-4">
                 <InputLabel
                     for="password_confirmation"
-                    value="Confirm Password"
+                    :value="t('auth.register.password_confirmation')"
                 />
 
                 <TextInput
@@ -91,7 +125,7 @@ const submit = () => {
 
                 <InputError
                     class="mt-2"
-                    :message="form.errors.password_confirmation"
+                    :message="confirmationError"
                 />
             </div>
 
@@ -100,7 +134,7 @@ const submit = () => {
                     :href="route('login')"
                     class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                 >
-                    Already registered?
+                    {{ t('auth.register.already_registered') }}
                 </Link>
 
                 <PrimaryButton
@@ -108,7 +142,7 @@ const submit = () => {
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >
-                    Register
+                    {{ t('auth.register.submit') }}
                 </PrimaryButton>
             </div>
         </form>
