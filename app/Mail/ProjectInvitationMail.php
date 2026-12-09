@@ -13,27 +13,34 @@ class ProjectInvitationMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $project;
-    public $role;
+    public Project $project;
+    public string $role;
+    public string $roleLabel;
+    public string $targetLocale;
 
-    public function __construct(Project $project, $role)
+    public function __construct(Project $project, string $role, ?string $locale = null)
     {
         $this->project = $project;
-        $this->role = $role === 'admin' ? 'Administrador' : 'Colaborador';
+        $this->role = $role;
+        $this->targetLocale = $locale ?? app()->getLocale();
+        $this->roleLabel = __('emails.roles.' . ($role === 'admin' ? 'admin' : 'collaborator'), [], $this->targetLocale);
     }
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Convite para participar da Revisão: ' . $this->project->title,
+            subject: __('emails.invitation.subject', ['project' => $this->project->title], $this->targetLocale),
         );
     }
 
     public function content(): Content
     {
-        // O Laravel permite passar views HTML limpas, mas vamos criar uma view na pasta emails
         return new Content(
             view: 'emails.project_invitation',
+            with: [
+                'roleLabel' => $this->roleLabel,
+                'targetLocale' => $this->targetLocale,
+            ],
         );
     }
 }

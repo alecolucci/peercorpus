@@ -13,19 +13,23 @@ class UserAddedToProjectMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $project;
-    public $role;
+    public Project $project;
+    public string $role;
+    public string $roleLabel;
+    public string $targetLocale;
 
-    public function __construct(Project $project, $role)
+    public function __construct(Project $project, string $role, ?string $locale = null)
     {
         $this->project = $project;
-        $this->role = $role === 'admin' ? 'Administrador' : 'Colaborador';
+        $this->role = $role;
+        $this->targetLocale = $locale ?? app()->getLocale();
+        $this->roleLabel = __('emails.roles.' . ($role === 'admin' ? 'admin' : 'collaborator'), [], $this->targetLocale);
     }
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Você foi adicionado à Revisão: ' . $this->project->title,
+            subject: __('emails.added_to_project.subject', ['project' => $this->project->title], $this->targetLocale),
         );
     }
 
@@ -33,6 +37,10 @@ class UserAddedToProjectMail extends Mailable
     {
         return new Content(
             view: 'emails.user_added_to_project',
+            with: [
+                'roleLabel' => $this->roleLabel,
+                'targetLocale' => $this->targetLocale,
+            ],
         );
     }
 }
